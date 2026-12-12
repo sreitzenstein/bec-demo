@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anmeldung abgeschlossen – Security Awareness Demo</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(91,95,199,.14), transparent 32%),
+        radial-gradient(circle at 85% 80%, rgba(98,100,167,.12), transparent 30%),
+        #f3f3f3;
+      color: #1b1b1b;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .training-banner {
+      background: #fff4ce;
+      border-bottom: 1px solid #e6d58a;
+      padding: 9px 18px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .page {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 30px 16px;
+    }
+
+    .card {
+      width: 440px;
+      max-width: 100%;
+      background: white;
+      padding: 42px 44px 38px;
+      box-shadow: 0 3px 14px rgba(0,0,0,.18);
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 28px;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .logo-row img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    .check {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #e8e8f8;
+      color: #5b5fc7;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin: 0 0 13px;
+      font-weight: 600;
+    }
+
+    p {
+      line-height: 1.55;
+      margin: 0;
+      color: #444;
+    }
+
+    .reveal {
+      margin-top: 26px;
+      padding: 15px 17px;
+      background: #fff4ce;
+      border-left: 4px solid #c19c00;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: right;
+      padding: 12px 24px;
+      font-size: 12px;
+      color: #555;
+    }
+
+    footer a {
+      color: inherit;
+      margin-left: 18px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="training-banner">
+    SECURITY-AWARENESS-SIMULATION – keine Daten wurden gespeichert
+  </div>
+
+  <main class="page">
+    <section class="card">
+      <div class="logo-row">
+        <img src="logo.png" alt="">
+        Microsoft Teams
+      </div>
+
+      <div class="check">✓</div>
+      <h1>Sie können das Fenster nun schließen.</h1>
+      <p>Die lokale Demonstration wurde abgeschlossen.</p>
+
+      <div class="reveal">
+        <strong>Auflösung:</strong> Dies war eine simulierte Phishing-Seite.
+        In einem echten Angriff könnten die eingegebenen Zugangsdaten an Angreifer
+        übertragen werden. Prüfen Sie daher Absenderdomain, Linkziel und Browseradresse,
+        bevor Sie sich anmelden.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#">Nutzungsbedingungen</a>
+    <a href="#">Datenschutz und Cookies</a>
+  </footer>
+</body>
+</html>

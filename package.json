@@ -1,0 +1,6 @@
+{
+  "name": "bec-vorfuehrung",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "node server.js" }
+}

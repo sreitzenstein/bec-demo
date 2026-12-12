@@ -1,0 +1,23 @@
+{
+  "companies": [
+    {"id":"supplier","name":"Falkenwerk Technik","domain":"falkenwerk.de","country":"DE"},
+    {"id":"customer","name":"Nordkai Anlagenbau","domain":"nordkai.example","country":"DE"}
+  ],
+  "users": [
+    {"id":"lena","name":"Markus Mustermann","companyId":"supplier","role":"Vertrieb","simulatedAccountStatus":"Aktiv"},
+    {"id":"mika","name":"Mika Brandt","companyId":"customer","role":"Buchhaltung","simulatedAccountStatus":"Aktiv"},
+    {"id":"messenger-service","name":"Messenger","role":"Benachrichtigungen","address":"hinweise@messnger.test"}
+  ],
+  "mails": [
+    {"id":"confirmation","senderId":"mika","recipientId":"lena","subject":"Rechnung FW-2026-041","body":"Hallo Markus, danke für die Lieferung. Sag gern Bescheid, sobald die Rechnung vorliegt. Viele Grüße, Mika","threadId":"invoice","timestamp":"2026-12-10T08:18:00+01:00","read":true,"simulatedSecurityStatus":"Geschäftskorrespondenz"},
+    {"id":"invoice","senderId":"lena","recipientId":"mika","subject":"Rechnung FW-2026-041","body":"Hallo Mika, hier ist die Rechnung FW-2026-041 für die Lieferung. Gesamtbetrag 24.500 EUR, Zahlungsreferenz FALKENWERK-RECHNUNG-67. Viele Grüße, Markus","threadId":"invoice","timestamp":"2026-12-10T09:05:00+01:00","read":false,"simulatedSecurityStatus":"Geschäftskorrespondenz"},
+    {"id":"messenger-notice","senderId":"messenger-service","recipientId":"lena","subject":"Ihre Messenger-Anmeldung ist abgelaufen","body":"Ihre Messenger-Anmeldung ist abgelaufen.","threadId":"messenger-session","timestamp":"2026-12-10T09:22:00+01:00","read":false,"simulatedSecurityStatus":"Übungsnachricht"}
+  ],
+  "invoices": [
+    {"id":"FW-2026-041","supplierId":"supplier","customerId":"customer","amount":24500,"currency":"EUR","originalAccountReference":"FALKENWERK-RECHNUNG-67","currentAccountReference":"FALKENWERK-RECHNUNG-67","status":"Offen"}
+  ],
+  "paymentChange": {
+    "accountReference":"BILLING-FW-67",
+    "mail":{"id":"change","senderId":"lena","recipientId":"mika","subject":"Rechnung FW-2026-041","body":"Hallo Mika, tut mir leid, ich habe einen Fehler gemacht. Die Zahlungsreferenz für FW-2026-041 lautet BILLING-FW-67. Entschuldige bitte die Unannehmlichkeiten. Viele Grüße, Markus","threadId":"invoice","read":false,"simulatedSecurityStatus":"Simulierte Zahlungsänderung"}
+  }
+}

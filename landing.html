@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anmelden – Security Awareness Demo</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(91,95,199,.14), transparent 32%),
+        radial-gradient(circle at 85% 80%, rgba(98,100,167,.12), transparent 30%),
+        #f3f3f3;
+      color: #1b1b1b;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .training-banner {
+      background: #fff4ce;
+      border-bottom: 1px solid #e6d58a;
+      padding: 9px 18px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .page {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 30px 16px;
+    }
+
+    .card {
+      width: 440px;
+      max-width: 100%;
+      background: white;
+      padding: 42px 44px 34px;
+      box-shadow: 0 3px 14px rgba(0,0,0,.18);
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 26px;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .logo-row img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin: 0 0 10px;
+      font-weight: 600;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #4a4a4a;
+      margin-bottom: 22px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin: 18px 0 6px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #666;
+      padding: 10px 2px 8px;
+      font-size: 15px;
+      outline: none;
+      background: transparent;
+    }
+
+    input:focus {
+      border-bottom: 2px solid #5b5fc7;
+    }
+
+    .help {
+      display: flex;
+      justify-content: space-between;
+      margin: 18px 0 26px;
+      gap: 20px;
+      font-size: 13px;
+    }
+
+    .help a {
+      color: #5b5fc7;
+      text-decoration: none;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    button {
+      border: 0;
+      background: #5b5fc7;
+      color: white;
+      padding: 10px 27px;
+      min-width: 110px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button:hover { background: #4a4eaa; }
+
+    .privacy {
+      margin-top: 28px;
+      color: #666;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    footer {
+      text-align: right;
+      padding: 12px 24px;
+      font-size: 12px;
+      color: #555;
+    }
+
+    footer a {
+      color: inherit;
+      margin-left: 18px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="training-banner">
+    SECURITY-AWARENESS-SIMULATION – Eingaben werden weder gelesen noch gespeichert
+  </div>
+
+  <main class="page">
+    <section class="card" aria-labelledby="heading">
+      <div class="logo-row">
+        <img src="logo.png" alt="">
+        Microsoft Teams
+      </div>
+
+      <h1 id="heading">Anmelden</h1>
+      <div class="subtitle">Verwenden Sie Ihr Geschäfts-, Schul- oder Unikonto.</div>
+
+      <!--
+        Bewusst kein echtes Formular:
+        - keine action
+        - keine name-Attribute
+        - kein Backend
+        - JavaScript liest die Feldinhalte nicht aus
+      -->
+      <label for="email">E-Mail-Adresse</label>
+      <input id="email" type="text" autocomplete="off" placeholder="name@beispiel.de">
+
+      <label for="password">Kennwort</label>
+      <input id="password" type="password" autocomplete="off" placeholder="Kennwort">
+
+      <div class="help">
+        <a href="#" id="forgot">Kennwort vergessen?</a>
+        <a href="#" id="options">Anmeldeoptionen</a>
+      </div>
+
+      <div class="actions">
+        <button id="loginButton" type="button">Anmelden</button>
+      </div>
+
+      <div class="privacy">
+        Lokale Demonstrationsseite für einen IT-Sicherheitsvortrag.
+        Es findet keine Übertragung oder Verarbeitung eingegebener Inhalte statt.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#">Nutzungsbedingungen</a>
+    <a href="#">Datenschutz und Cookies</a>
+  </footer>
+
+  <script>
+    const goToSuccess = () => {
+      // Felder werden lediglich geleert; ihre Werte werden nicht ausgelesen.
+      document.getElementById("email").value = "";
+      document.getElementById("password").value = "";
+      window.location.href = "success.html";
+    };
+
+    document.getElementById("loginButton").addEventListener("click", goToSuccess);
+
+    document.getElementById("forgot").addEventListener("click", (event) => {
+      event.preventDefault();
+      alert("Diese Funktion ist in der Security-Awareness-Demo deaktiviert.");
+    });
+
+    document.getElementById("options").addEventListener("click", (event) => {
+      event.preventDefault();
+      alert("Diese Funktion ist in der Security-Awareness-Demo deaktiviert.");
+    });
+  </script>
+</body>
+</html>

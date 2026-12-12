@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Posteingang – Security Awareness Demo</title>
+  <style>
+    :root {
+      --purple: #5b5fc7;
+      --border: #e1e1e1;
+      --text: #242424;
+      --muted: #616161;
+      --bg: #f5f5f5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .training-banner {
+      background: #fff4ce;
+      border-bottom: 1px solid #e6d58a;
+      padding: 9px 18px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 220px 320px minmax(480px, 1fr);
+      height: calc(100vh - 36px);
+      min-height: 650px;
+    }
+
+    .sidebar {
+      background: #f3f2f1;
+      border-right: 1px solid var(--border);
+      padding: 18px 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 10px 20px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .brand img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+    }
+
+    .nav-item {
+      padding: 10px 12px;
+      border-radius: 5px;
+      margin-bottom: 3px;
+      font-size: 14px;
+    }
+
+    .nav-item.active {
+      background: #e8e8f8;
+      color: #3f4296;
+      font-weight: 600;
+    }
+
+    .message-list {
+      background: white;
+      border-right: 1px solid var(--border);
+      overflow: auto;
+    }
+
+    .list-header {
+      padding: 22px 18px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .list-header h1 {
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+
+    .search {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #b3b3b3;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .message-item {
+      padding: 16px 18px;
+      border-bottom: 1px solid #ededed;
+      cursor: default;
+    }
+
+    .message-item.active {
+      background: #f0f0fb;
+      border-left: 4px solid var(--purple);
+      padding-left: 14px;
+    }
+
+    .sender-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .subject {
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    .preview {
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .reader {
+      background: white;
+      overflow: auto;
+      padding: 24px 34px 50px;
+    }
+
+    .mail-subject {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .mail-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--purple);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+
+    .sender-name {
+      font-weight: 600;
+    }
+
+    .sender-address {
+      display: inline-block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 3px;
+      cursor: help;
+      border-bottom: 1px dotted #777;
+    }
+
+    .tooltip {
+      position: relative;
+      display: inline-block;
+    }
+
+    .tooltip .tooltiptext {
+      visibility: hidden;
+      opacity: 0;
+      width: 270px;
+      background: #242424;
+      color: white;
+      padding: 9px 10px;
+      border-radius: 4px;
+      position: absolute;
+      z-index: 10;
+      left: 0;
+      top: 28px;
+      font-size: 12px;
+      transition: opacity .15s;
+      box-shadow: 0 3px 10px rgba(0,0,0,.25);
+    }
+
+    .tooltip:hover .tooltiptext {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .email-body {
+      max-width: 690px;
+      margin: 28px auto 0;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,.07);
+    }
+
+    .mail-brand {
+      padding: 22px 28px;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .mail-brand img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+    }
+
+    .mail-content {
+      padding: 34px 38px 38px;
+      line-height: 1.55;
+    }
+
+    .mail-content h2 {
+      font-size: 24px;
+      margin: 0 0 18px;
+    }
+
+    .button {
+      display: inline-block;
+      margin: 18px 0;
+      padding: 12px 22px;
+      background: var(--purple);
+      color: white;
+      text-decoration: none;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 26px;
+    }
+
+    .red-flags {
+      margin-top: 24px;
+      padding: 14px 16px;
+      background: #f8f8f8;
+      border-left: 4px solid #d13438;
+      font-size: 13px;
+    }
+
+    @media (max-width: 950px) {
+      .app { grid-template-columns: 190px 1fr; }
+      .message-list { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="training-banner">
+    SECURITY-AWARENESS-SIMULATION – keine echte Nachricht, keine Datenerfassung
+  </div>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="logo.png" alt="">
+        Outlook
+      </div>
+      <div class="nav-item active">Posteingang <strong style="float:right">1</strong></div>
+      <div class="nav-item">Entwürfe</div>
+      <div class="nav-item">Gesendet</div>
+      <div class="nav-item">Gelöscht</div>
+      <div class="nav-item">Archiv</div>
+    </aside>
+
+    <section class="message-list">
+      <div class="list-header">
+        <h1>Posteingang</h1>
+        <input class="search" type="text" placeholder="Suchen">
+      </div>
+      <div class="message-item active">
+        <div class="sender-row">
+          <span>Microsoft Teams</span>
+          <span>10:42</span>
+        </div>
+        <div class="subject">Ihre Teams-Sitzung ist abgelaufen</div>
+        <div class="preview">Melden Sie sich erneut an, um den Zugriff auf Microsoft Teams fortzusetzen …</div>
+      </div>
+      <div class="message-item">
+        <div class="sender-row">
+          <span>IT-Service</span>
+          <span>Gestern</span>
+        </div>
+        <div class="subject">Wartungsarbeiten abgeschlossen</div>
+        <div class="preview">Die geplanten Wartungsarbeiten wurden erfolgreich beendet.</div>
+      </div>
+    </section>
+
+    <main class="reader">
+      <div class="mail-subject">Ihre Teams-Sitzung ist abgelaufen</div>
+
+      <div class="mail-header">
+        <div class="avatar">M</div>
+        <div>
+          <div class="sender-name">Microsoft Teams</div>
+          <div class="tooltip">
+            <span class="sender-address">Microsoft Teams &lt;security@rnicrosoft.com&gt;</span>
+            <span class="tooltiptext">
+              Tatsächlicher Absender: security@rnicrosoft.com<br>
+              Hinweis: „rnicrosoft“ beginnt mit „rn“ statt „m“.
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <article class="email-body">
+        <div class="mail-brand">
+          <img src="logo.png" alt="Microsoft Teams">
+          Microsoft Teams
+        </div>
+
+        <div class="mail-content">
+          <h2>Ihre Sitzung ist abgelaufen</h2>
+          <p>Hallo,</p>
+          <p>
+            Ihre aktuelle Microsoft-Teams-Sitzung ist aus Sicherheitsgründen abgelaufen.
+            Melden Sie sich erneut an, um weiterhin auf Chats, Besprechungen und Dateien
+            zugreifen zu können.
+          </p>
+
+          <a class="button" href="landing.html"
+             title="Ziel: lokale Trainingsseite landing.html">
+            Erneut bei Teams anmelden
+          </a>
+
+          <p>
+            Falls Sie sich nicht erneut anmelden, kann der Zugriff auf Teams vorübergehend
+            eingeschränkt sein.
+          </p>
+
+          <p>Vielen Dank<br>Ihr Microsoft-Teams-Team</p>
+
+          <div class="small">
+            Diese Nachricht wurde automatisch erstellt. Bitte antworten Sie nicht auf diese E-Mail.
+          </div>
+        </div>
+      </article>
+
+      <div class="red-flags">
+        <strong>Für die Videoauswertung:</strong> Anzeigename und Gestaltung wirken legitim,
+        aber beim Überfahren des Absenders wird die abweichende Domain sichtbar.
+        Auch der Button führt nicht zu einer Microsoft-Domain.
+      </div>
+    </main>
+  </div>
+</body>
+</html>
